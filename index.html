@@ -526,7 +526,7 @@
     background:var(--maroon);color:var(--cream);border:1.5px solid var(--gold-bright);
     border-radius:999px;padding:13px 22px;min-height:56px;box-shadow:var(--shadow);
     font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:1.02rem;
-    transform:translateY(220%);pointer-events:none;transition:transform .25s ease;
+    transform:translateY(calc(100% + 120px));pointer-events:none;transition:transform .25s ease;
   }
   .cart-fab.show{transform:none;pointer-events:auto}
   .cart-fab .cf-count{background:var(--gold-bright);color:var(--maroon-deep);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-family:"Almarai",sans-serif;font-weight:800;font-size:.85rem;padding:0 7px}
@@ -1062,7 +1062,7 @@
 </div>
 
 <!-- ===== Floating cart pill ===== -->
-<button class="cart-fab" type="button" id="cartFab" aria-label="عرض السلة">
+<button class="cart-fab" type="button" id="cartFab" aria-label="عرض السلة" inert>
   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.7 8.5a2 2 0 0 1-2 1.5H8.6a2 2 0 0 1-2-1.6L4 3H2"/><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/></svg>
   عرض السلة
   <span class="cf-count" id="fabCount">0</span>
@@ -1474,6 +1474,7 @@
     $('cartCount').textContent = t.qty;
     $('fabCount').textContent = t.qty;
     $('cartFab').classList.toggle('show', t.qty > 0);
+    $('cartFab').toggleAttribute('inert', t.qty === 0);
     $('cartEmpty').classList.toggle('hidden', t.kinds > 0);
     $('cartExtras').classList.toggle('hidden', t.kinds === 0);
     $('sumKinds').textContent = t.kinds;
